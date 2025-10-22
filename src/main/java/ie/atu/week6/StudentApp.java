@@ -1,10 +1,15 @@
 package ie.atu.week6;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.io.PrintWriter;
 import java.util.List;
 import java.util.Scanner;
 import java.util.ArrayList;
 
-public class StudentApp {
-    public static void main(String[] args) {
+public class StudentApp
+{
+    public static void main(String[] args)
+    {
         int count = 0;
         Scanner input = new Scanner(System.in);
         List<Student> studentsList = new ArrayList<Student>();
@@ -14,40 +19,27 @@ public class StudentApp {
         input.nextLine();
 
         while (count < totalStudents) { // Displays the prompt the same amount of times as there are students
+            System.out.print("Please enter the file name (e.g. students.txt): ");
+            String fileName = input.nextLine().trim();
+
             System.out.print("Please enter your name: ");
-            String name = input.next();
+            String name = input.nextLine().trim();
 
             System.out.print("Please enter your email: ");
-            String email = input.next();
+            String email = input.nextLine().trim();
 
-            boolean containsEmail = false;
-            for (Student student : studentsList) {
-                if (student.getEmail().equals(email)) { // Checks if email is in array list
-                    containsEmail = true; // if email is already in arraylist, sets containEmail to true
-                    break;
-                }
+            System.out.print("Please enter your studentID: ");
+            String studentId = input.nextLine().trim();
+
+            try (PrintWriter out = new PrintWriter(new FileWriter(fileName, true))) {
+                out.println(name);
+                out.println(email);
+                out.println(studentId);
+                System.out.println("Saved to " + fileName);
+            } catch (IOException ex) {
+                System.out.println("Could not write to file: " + ex.getMessage());
             }
-
-            if (containsEmail) {
-                System.out.println("There is already a student with that email"); // Displays a student already has the email
-            } else {
-                System.out.print("Please enter your student ID: ");
-                String studentId = input.next();
-
-                Student student1 = new Student();
-                student1.setName(name);
-                student1.setEmail(email);
-                student1.setStudentId(studentId);
-                studentsList.add(student1);
-                count++;
-            }
-        }
-
-        System.out.println("\nStudent List:");
-        for (Student student : studentsList) {
-            System.out.println("Name: " + student.getName() +
-                    ", Email: " + student.getEmail() +
-                    ", Student ID: " + student.getStudentId());
+            count++;
         }
     }
 }
